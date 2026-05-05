@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Control Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .deadline-urgent { border-left: 4px solid #ef4444; background: #fef2f2; }
+        .deadline-normal { border-left: 4px solid #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen pb-20">
+
+    <div class="max-w-md mx-auto p-4">
+        <header class="mb-6 mt-4">
+            <h1 class="text-2xl font-bold text-gray-800">План Путешествия ✈️</h1>
+            <p class="text-sm text-gray-500">Все документы и сроки в одном месте</p>
+        </header>
+
+        <!-- Блок Финансов -->
+        <div class="bg-white rounded-xl p-4 shadow-sm mb-6 border border-gray-100">
+            <h2 class="text-sm font-semibold text-gray-400 uppercase mb-2">Бюджет</h2>
+            <div class="flex justify-between items-end">
+                <div class="text-3xl font-bold text-blue-600" id="totalExpenses">0 ₽</div>
+                <div class="text-xs text-gray-400">авто-расчет</div>
+            </div>
+        </div>
+
+        <!-- Лента событий -->
+        <div id="timeline" class="space-y-4">
+            <!-- Сюда JavaScript вставит данные -->
+        </div>
+    </div>
+
+    <script>
+        // --- ВАШИ ДАННЫЕ (РЕДАКТИРУЙТЕ ЗДЕСЬ) ---
+        const tripData = [
+            {
+                type: "Вылет",
+                title: "Рейс SU123 (Москва - Пекин)",
+                date: "2026-07-06T14:30:00",
+                deadline: "2026-07-05T14:30:00", // Регистрация за 24 часа
+                address: "Шереметьево, Терминал C",
+                qrLink: "https://example.com/ticket1.pdf",
+                cost: 45000
+            },
+            {
+                type: "Документ",
+                title: "Электронная карта прибытия (e-Arrival)",
+                date: "2026-07-05T10:00:00",
+                deadline: "2026-07-04T10:00:00",
+                address: "Заполнить онлайн",
+                qrLink: "https://official-visa-site.com",
+                cost: 0
+            },
+            {
+                type: "Отель",
+                title: "Shantira Beach Resort",
+                date: "2026-07-10T14:00:00",
+                address: "Hoi An, An Bang Beach",
+                qrLink: "https://booking.com/voucher123",
+                cost: 120000
+            }
+        ];
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline');
+            let total = 0;
+
+            tripData.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            container.innerHTML = tripData.map(item => {
+                total += item.cost;
+                const dateObj = new Date(item.date);
+                const isUrgent = item.deadline && (new Date(item.deadline) - new Date() < 86400000);
+
+                return `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 ${isUrgent ? 'deadline-urgent' : 'deadline-normal'}">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold uppercase px-2 py-1 bg-gray-100 rounded text-gray-600">${item.type}</span>
+                            <span class="text-sm font-mono text-blue-600">${dateObj.toLocaleDateString()} ${dateObj.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-1">${item.title}</h3>
+                        <p class="text-sm text-gray-500 mb-3">📍 ${item.address}</p>
+                        
+                        <div class="flex gap-2 mt-3">
+                            ${item.qrLink ? `<a href="${item.qrLink}" target="_blank" class="text-xs bg-blue-500 text-white px-3 py-2 rounded-lg font-medium">Открыть QR/Билет</a>` : ''}
+                            ${item.cost > 0 ? `<span class="text-xs bg-green-50 text-green-700 px-3 py-2 rounded-lg font-medium">${item.cost.toLocaleString()} ₽</span>` : ''}
+                        </div>
+                        
+                        ${isUrgent ? `<p class="text-[10px] text-red-500 mt-2 font-bold uppercase">⚠️ СРОЧНО: Проверьте дедлайн регистрации!</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('totalExpenses').innerText = total.toLocaleString() + ' ₽';
+        }
+
+        renderTimeline();
+    </script>
+</body>
+</html>
