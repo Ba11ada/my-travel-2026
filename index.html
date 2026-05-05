@@ -37,30 +37,73 @@
         // --- ВАШИ ДАННЫЕ (РЕДАКТИРУЙТЕ ЗДЕСЬ) ---
         const tripData = [
             {
-                type: "Вылет",
-                title: "Рейс SU123 (Москва - Пекин)",
-                date: "2026-07-06T14:30:00",
-                deadline: "2026-07-05T14:30:00", // Регистрация за 24 часа
-                address: "Шереметьево, Терминал C",
-                qrLink: "https://example.com/ticket1.pdf",
-                cost: 45000
+                type: "Документ",
+                title: "Визы и страховки на семью",
+                date: "2026-06-20T10:00:00",
+                deadline: "2026-06-15T10:00:00", 
+                address: "Собрать пакет документов",
+                qrLink: "", // Сюда потом вставите ссылку на сканы
+                cost: 0
             },
             {
-                type: "Документ",
-                title: "Электронная карта прибытия (e-Arrival)",
-                date: "2026-07-05T10:00:00",
-                deadline: "2026-07-04T10:00:00",
-                address: "Заполнить онлайн",
-                qrLink: "https://official-visa-site.com",
+                type: "Вылет",
+                title: "Перелет в Пекин (PEK/PKX)",
+                date: "2026-07-04T12:00:00", // Поменяйте на точное время вашего вылета
+                deadline: "2026-07-03T12:00:00",
+                address: "Аэропорт Красноярск (KJA)", 
+                qrLink: "",
+                cost: 85000
+            },
+            {
+                type: "Отель",
+                title: "Заселение в Пекине",
+                date: "2026-07-04T18:00:00",
+                address: "Пекин (Вставить адрес отеля)",
+                qrLink: "",
+                cost: 0
+            },
+            {
+                type: "Развлечение",
+                title: "Universal Studios Beijing",
+                date: "2026-07-06T09:00:00",
+                address: "Universal Studios, Beijing",
+                qrLink: "", // Ссылка на электронные билеты в парк
+                cost: 35000
+            },
+            {
+                type: "Вылет",
+                title: "Перелет: Пекин ✈️ Гонконг",
+                date: "2026-07-09T10:00:00",
+                deadline: "2026-07-08T10:00:00",
+                address: "Аэропорт Пекина",
+                qrLink: "",
+                cost: 0
+            },
+            {
+                type: "Вылет",
+                title: "Перелет: Гонконг ✈️ Дананг",
+                date: "2026-07-12T14:00:00",
+                deadline: "2026-07-11T14:00:00",
+                address: "Аэропорт Гонконг (HKG)",
+                qrLink: "",
                 cost: 0
             },
             {
                 type: "Отель",
                 title: "Shantira Beach Resort",
-                date: "2026-07-10T14:00:00",
+                date: "2026-07-12T16:00:00",
                 address: "Hoi An, An Bang Beach",
-                qrLink: "https://booking.com/voucher123",
-                cost: 120000
+                qrLink: "", // Ссылка на бронь/ваучер
+                cost: 0
+            },
+            {
+                type: "Вылет",
+                title: "Перелет: Дананг ✈️ Макао",
+                date: "2026-07-22T12:00:00",
+                deadline: "2026-07-21T12:00:00",
+                address: "Аэропорт Дананг (DAD)",
+                qrLink: "",
+                cost: 0
             }
         ];
 
